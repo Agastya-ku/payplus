@@ -1,26 +1,357 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════
+   PAYPLUS — Design System v2
+   Built from scratch. No templates.
+═══════════════════════════════════════════════════ */
+
+/* ── Google Fonts loaded via layout.tsx ───────────── */
+
+/* ── Tokens ───────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --pp-green:       #10B981;
+  --pp-green-dark:  #059669;
+  --pp-green-light: rgba(16,185,129,.10);
+  --pp-green-ring:  rgba(16,185,129,.22);
+
+  /* Backgrounds */
+  --pp-bg:          #F8FAFC;
+  --pp-white:       #FFFFFF;
+  --pp-surface:     #FFFFFF;
+
+  /* Text */
+  --pp-text:        #0F172A;
+  --pp-text-2:      #475569;
+  --pp-text-3:      #94A3B8;
+  --pp-text-inv:    #FFFFFF;
+
+  /* Borders */
+  --pp-border:      #E2E8F0;
+  --pp-border-2:    #F1F5F9;
+
+  /* Shadows */
+  --pp-shadow-xs:   0 1px 2px rgba(15,23,42,.04);
+  --pp-shadow-sm:   0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+  --pp-shadow:      0 2px 8px rgba(15,23,42,.07), 0 1px 3px rgba(15,23,42,.05);
+  --pp-shadow-md:   0 4px 16px rgba(15,23,42,.09), 0 2px 6px rgba(15,23,42,.05);
+  --pp-shadow-lg:   0 8px 32px rgba(15,23,42,.10), 0 4px 12px rgba(15,23,42,.06);
+
+  /* Sidebar (always dark) */
+  --sb-bg:          #0F172A;
+  --sb-surface:     #1E293B;
+  --sb-border:      rgba(255,255,255,.07);
+  --sb-text:        #94A3B8;
+  --sb-text-active: #F8FAFC;
+  --sb-active-bg:   rgba(16,185,129,.12);
+  --sb-active-bar:  #10B981;
+  --sb-hover:       rgba(255,255,255,.05);
+
+  /* Top bar */
+  --tb-bg:          rgba(255,255,255,.88);
+  --tb-border:      #E2E8F0;
+
+  /* Radius */
+  --r-sm:   8px;
+  --r:      12px;
+  --r-md:   16px;
+  --r-lg:   20px;
+  --r-xl:   24px;
+
+  /* Status */
+  --success:       #22C55E;
+  --success-bg:    rgba(34,197,94,.10);
+  --warning:       #F59E0B;
+  --warning-bg:    rgba(245,158,11,.10);
+  --danger:        #EF4444;
+  --danger-bg:     rgba(239,68,68,.10);
+  --info:          #3B82F6;
+  --info-bg:       rgba(59,130,246,.10);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Dark mode (optional) ─────────────────────────── */
+.dark {
+  --pp-bg:        #060D1B;
+  --pp-white:     #0C1525;
+  --pp-surface:   #0C1525;
+  --pp-text:      #F1F5F9;
+  --pp-text-2:    #64748B;
+  --pp-text-3:    #334155;
+  --pp-border:    #1E293B;
+  --pp-border-2:  #0F172A;
+  --tb-bg:        rgba(12,21,37,.92);
+  --tb-border:    #1E293B;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ── Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--pp-bg);
+  color: var(--pp-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Smooth theme transitions */
+body, body * {
+  transition:
+    background-color .18s ease,
+    border-color .18s ease,
+    color .15s ease;
+}
+
+/* ── Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--pp-border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--pp-text-3); }
+
+/* ── Typography scale ─────────────────────────────── */
+.pp-h1 {
+  font-size: 2.5rem;   /* 40px */
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--pp-text);
+}
+.pp-h2 {
+  font-size: 1.75rem;  /* 28px */
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--pp-text);
+}
+.pp-h3 {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--pp-text);
+}
+.pp-body {
+  font-size: 1rem;     /* 16px */
+  color: var(--pp-text-2);
+  line-height: 1.65;
+}
+.pp-sm {
+  font-size: 0.875rem; /* 14px */
+  color: var(--pp-text-2);
+}
+.pp-xs {
+  font-size: 0.75rem;  /* 12px */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--pp-text-3);
+}
+.pp-num {
+  font-size: 2.25rem;  /* 36px */
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--pp-text);
+}
+
+/* ── Card ─────────────────────────────────────────── */
+.pp-card {
+  background: var(--pp-white);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--pp-shadow-sm);
+  transition: box-shadow .2s ease, transform .18s ease;
+}
+.pp-card:where(:hover) {
+  box-shadow: var(--pp-shadow-md);
+}
+.pp-card-flat {
+  background: var(--pp-white);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--r-lg);
+}
+
+/* ── Buttons ──────────────────────────────────────── */
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--r);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all .15s ease;
+  outline: none;
+}
+.pp-btn:focus-visible {
+  box-shadow: 0 0 0 3px var(--pp-green-ring);
+}
+.pp-btn-primary {
+  background: var(--pp-green);
+  color: #fff;
+}
+.pp-btn-primary:hover {
+  background: var(--pp-green-dark);
+  box-shadow: 0 4px 14px rgba(16,185,129,.35);
+  transform: translateY(-1px);
+}
+.pp-btn-primary:active { transform: translateY(0); }
+
+.pp-btn-secondary {
+  background: var(--pp-white);
+  color: var(--pp-text);
+  border: 1.5px solid var(--pp-border);
+}
+.pp-btn-secondary:hover {
+  border-color: var(--pp-green);
+  color: var(--pp-green);
+  background: var(--pp-green-light);
+}
+
+.pp-btn-ghost {
+  background: transparent;
+  color: var(--pp-text-2);
+  border: 1.5px solid transparent;
+}
+.pp-btn-ghost:hover {
+  background: var(--pp-bg);
+  border-color: var(--pp-border);
+  color: var(--pp-text);
+}
+
+.pp-btn-sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+  border-radius: var(--r-sm);
+}
+.pp-btn-lg {
+  height: 52px;
+  padding: 0 28px;
+  font-size: 1rem;
+  border-radius: var(--r-md);
+}
+
+/* ── Badge ────────────────────────────────────────── */
+.pp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+.pp-badge-success { background: var(--success-bg); color: var(--success); }
+.pp-badge-warning { background: var(--warning-bg); color: var(--warning); }
+.pp-badge-danger  { background: var(--danger-bg);  color: var(--danger);  }
+.pp-badge-info    { background: var(--info-bg);    color: var(--info);    }
+.pp-badge-green   { background: var(--pp-green-light); color: var(--pp-green); }
+.pp-badge-neutral { background: rgba(100,116,139,.1); color: var(--pp-text-2); }
+
+/* ── Form ─────────────────────────────────────────── */
+.pp-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--pp-border);
+  border-radius: var(--r);
+  background: var(--pp-white);
+  color: var(--pp-text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+  -webkit-appearance: none;
+}
+.pp-input:focus {
+  border-color: var(--pp-green);
+  box-shadow: 0 0 0 3px var(--pp-green-ring);
+}
+.pp-input::placeholder { color: var(--pp-text-3); }
+.pp-input-icon { padding-left: 40px; }
+
+.pp-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pp-text-2);
+  margin-bottom: 6px;
+  letter-spacing: .01em;
+}
+
+/* ── Divider ──────────────────────────────────────── */
+.pp-divider {
+  height: 1px;
+  background: var(--pp-border);
+}
+
+/* ── Skeleton ─────────────────────────────────────── */
+@keyframes pp-shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+.pp-skeleton {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--pp-border) 25%,
+    var(--pp-bg) 50%,
+    var(--pp-border) 75%
+  );
+  background-size: 600px 100%;
+  animation: pp-shimmer 1.5s ease infinite;
+}
+
+/* ── Animations ───────────────────────────────────── */
+@keyframes pp-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pp-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pp-slide-left {
+  from { opacity: 0; transform: translateX(-100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pp-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(16,185,129,.25); }
+  50%       { box-shadow: 0 0 0 6px rgba(16,185,129,.10); }
+}
+
+.pp-animate { animation: pp-fade-up .32s ease both; }
+.pp-animate-2 { animation: pp-fade-up .32s .06s ease both; }
+.pp-animate-3 { animation: pp-fade-up .32s .12s ease both; }
+.pp-animate-4 { animation: pp-fade-up .32s .18s ease both; }
+
+/* ── Mobile drawer overlay ────────────────────────── */
+.pp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15,23,42,.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* ── Print ────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
 }

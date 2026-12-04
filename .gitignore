@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local scratch db scripts with credentials
+get_devices.js
+get_users.js
 
 # vercel
 .vercel
