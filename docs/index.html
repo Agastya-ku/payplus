@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayPlus — Every Payment. Automatically Captured.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #F8FAFC; color: #0F172A; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <!-- Notice Banner -->
+  <div class="bg-[#0F172A] text-slate-200 text-xs py-2 px-4 text-center border-b border-slate-800">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+      <span><strong>Static Showcase Preview</strong> on GitHub Pages — Full Next.js + Prisma + Supabase SSR app is in</span>
+      <a href="https://github.com/Agastya-ku/payplus" target="_blank" rel="noopener noreferrer" class="underline text-[#10B981] font-semibold">Agastya-ku/payplus</a>
+    </span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#10B981] flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-lg tracking-tight text-slate-900 leading-none">PayPlus</div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">Merchant Companion</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#live-demo" class="hover:text-[#10B981] transition-colors">Live Ledger Demo</a>
+        <a href="#features" class="hover:text-[#10B981] transition-colors">Features</a>
+        <a href="#architecture" class="hover:text-[#10B981] transition-colors">Architecture</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/Agastya-ku/payplus" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-700 hover:text-slate-900 px-3 py-2">
+          GitHub
+        </a>
+        <a href="https://vercel.com/new/import?s=https://github.com/Agastya-ku/payplus" target="_blank" rel="noopener noreferrer" class="text-sm font-bold bg-[#0F172A] hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl transition-colors shadow-sm">
+          Deploy Full App
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + Interactive Preview -->
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Hero -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+          UPI Payment Capture + Android Companion
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+          Every payment.<br />
+          <span class="text-[#10B981]">Automatically captured.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          PayPlus listens to GPay, PhonePe, Paytm, BHIM, and bank SMS notifications on your store Android device, prevents duplicate-screenshot fraud, and sends instant WhatsApp &amp; AI daily summaries.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 text-sm font-semibold text-slate-700">
+          <div class="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-200">
+            <span class="text-[#10B981]">✓</span> Zero-touch UPI Sync
+          </div>
+          <div class="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-200">
+            <span class="text-[#10B981]">✓</span> Fraud Ref Verification
+          </div>
+          <div class="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-200">
+            <span class="text-[#10B981]">✓</span> Multi-Store HQ
+          </div>
+          <div class="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-200">
+            <span class="text-[#10B981]">✓</span> Accountant Reports
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="simulatePayment()" class="bg-[#10B981] hover:bg-[#059669] text-white font-bold px-6 py-3.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+            + Simulate UPI Notification
+          </button>
+          <a href="#features" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold px-6 py-3.5 rounded-xl transition-colors">
+            Explore Modules
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Interactive Merchant Dashboard Card -->
+      <div id="live-demo" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-[#0F172A] px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-white">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse"></span>
+            <div>
+              <div class="text-sm font-bold">Main Counter — Live UPI Stream</div>
+              <div class="text-[11px] text-slate-400">Device: Redmi Note 12 (Online)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <select id="appFilter" onchange="renderLedger()" class="bg-slate-800 text-slate-200 border border-slate-700 rounded-lg px-2.5 py-1.5 font-semibold">
+              <option value="ALL">All UPI Apps</option>
+              <option value="GPay">GPay</option>
+              <option value="PhonePe">PhonePe</option>
+              <option value="Paytm">Paytm</option>
+              <option value="BHIM">BHIM</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-3 gap-4 p-5 bg-slate-50 border-b border-slate-200">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Today's Revenue</div>
+            <div id="kpiRevenue" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">₹14,850</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Captured Txns</div>
+            <div id="kpiCount" class="text-xl sm:text-2xl font-extrabold text-[#10B981] mt-1">28</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Flagged Alerts</div>
+            <div id="kpiFlagged" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-1">1</div>
+          </div>
+        </div>
+
+        <!-- Transactions List -->
+        <div id="ledgerList" class="divide-y divide-slate-100 max-h-[340px] overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- Core Modules -->
+    <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Built for High-Volume Indian Merchants</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">Full-stack Next.js 16 dashboard paired with a native Kotlin Android background notification ingestion app.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#10B981] font-bold flex items-center justify-center mb-4">UPI</div>
+          <h3 class="font-bold text-slate-900 mb-1.5">Android Ingestion Service</h3>
+          <p class="text-sm text-slate-600">Parses incoming payment alerts offline-first via Room DB &amp; WorkManager and syncs to <code>/api/ingest</code>.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 font-bold flex items-center justify-center mb-4">AI</div>
+          <h3 class="font-bold text-slate-900 mb-1.5">Fraud Shield &amp; Audit</h3>
+          <p class="text-sm text-slate-600">Detects duplicate UTR/UPI reference IDs, mismatched amounts, and suspicious rapid bursts.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 font-bold flex items-center justify-center mb-4">HQ</div>
+          <h3 class="font-bold text-slate-900 mb-1.5">Multi-Store &amp; Accountant</h3>
+          <p class="text-sm text-slate-600">Dedicated HQ overview across store branches plus reconciliation exports for your CA.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 font-bold flex items-center justify-center mb-4">MSG</div>
+          <h3 class="font-bold text-slate-900 mb-1.5">Automated Reports</h3>
+          <p class="text-sm text-slate-600">Scheduled daily WhatsApp summaries and AI revenue insights via cron endpoints.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Footer Strip -->
+    <section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="bg-[#0F172A] text-white rounded-3xl p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-[#10B981]">Tech Stack</div>
+          <h3 class="text-xl font-bold mt-1">Next.js 16 • Prisma • Supabase • Kotlin Android</h3>
+          <p class="text-sm text-slate-400 mt-1">Clone the repository or deploy the full-stack server on Vercel in one click.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://github.com/Agastya-ku/payplus" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-5 py-3 rounded-xl text-sm border border-slate-700">
+            View Source on GitHub
+          </a>
+          <a href="https://vercel.com/new/import?s=https://github.com/Agastya-ku/payplus" target="_blank" rel="noopener noreferrer" class="bg-[#10B981] hover:bg-[#059669] text-white font-bold px-5 py-3 rounded-xl text-sm">
+            Deploy Full Stack →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    PayPlus Merchant Companion • Built for Indian Merchants
+  </footer>
+
+  <script>
+    const APP_COLORS = {
+      GPay: '#34A853',
+      PhonePe: '#5F259F',
+      Paytm: '#00BAF2',
+      BHIM: '#FF9900'
+    };
+
+    const transactions = [
+      { sender: 'Rohan Mehta', upi: 'rohan@okicici', app: 'GPay', amount: 1250, ref: 'UTR429081772', time: 'Just now', flagged: false },
+      { sender: 'Priya Sharma', upi: 'priya@ybl', app: 'PhonePe', amount: 640, ref: 'UTR429081611', time: '4m ago', flagged: false },
+      { sender: 'Amit Verma', upi: 'amit@paytm', app: 'Paytm', amount: 3400, ref: 'UTR429081490', time: '11m ago', flagged: true },
+      { sender: 'Neha Patel', upi: 'neha@upi', app: 'BHIM', amount: 890, ref: 'UTR429081105', time: '19m ago', flagged: false }
+    ];
+
+    let totalRevenue = 14850;
+    let totalCount = 28;
+    let totalFlagged = 1;
+
+    function renderLedger() {
+      const filter = document.getElementById('appFilter').value;
+      const list = document.getElementById('ledgerList');
+      const items = filter === 'ALL' ? transactions : transactions.filter(t => t.app === filter);
+
+      list.innerHTML = items.map(t => `
+        <div class="px-6 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+          <div class="flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-xl text-white text-xs font-extrabold flex items-center justify-center shrink-0" style="background:${APP_COLORS[t.app] || '#64748B'}">
+              ${t.app.slice(0, 2).toUpperCase()}
+            </span>
+            <div>
+              <div class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                ${t.sender}
+                ${t.flagged ? '<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Flagged Check</span>' : '<span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">Verified</span>'}
+              </div>
+              <div class="text-xs text-slate-500">${t.upi} • ${t.ref} • ${t.time}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="font-extrabold text-base text-slate-900">₹${t.amount.toLocaleString('en-IN')}</div>
+            <div class="text-[11px] font-semibold text-slate-400">${t.app}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('kpiRevenue').textContent = '₹' + totalRevenue.toLocaleString('en-IN');
+      document.getElementById('kpiCount').textContent = totalCount;
+      document.getElementById('kpiFlagged').textContent = totalFlagged;
+    }
+
+    function simulatePayment() {
+      const names = ['Vikram Joshi', 'Ananya Gupta', 'Suresh Nair', 'Kavita Rao'];
+      const apps = ['GPay', 'PhonePe', 'Paytm', 'BHIM'];
+      const amounts = [250, 480, 920, 1450, 2100];
+      const name = names[Math.floor(Math.random() * names.length)];
+      const app = apps[Math.floor(Math.random() * apps.length)];
+      const amount = amounts[Math.floor(Math.random() * amounts.length)];
+      const ref = 'UTR' + Math.floor(429082000 + Math.random() * 99999);
+
+      transactions.unshift({
+        sender: name,
+        upi: name.toLowerCase().split(' ')[0] + '@' + app.toLowerCase(),
+        app,
+        amount,
+        ref,
+        time: 'Just now',
+        flagged: false
+      });
+      totalRevenue += amount;
+      totalCount += 1;
+      renderLedger();
+    }
+
+    renderLedger();
+  </script>
+</body>
+</html>
